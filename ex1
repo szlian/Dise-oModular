@@ -1,0 +1,67 @@
+using System;
+
+namespace MyNamespace
+{
+    public class Program
+    {
+        public static void Main()
+        {
+            const string MsgMessage = "Put a number";
+            const string MsgBadFormat = "Must input a int type data";
+            try
+            {
+                Console.WriteLine(MsgMessage);
+                int number1 = Convert.ToInt32(Console.ReadLine());
+                bool validate;
+
+                validate = Validate(number1);
+
+                Console.WriteLine(number1);
+                Console.WriteLine($"The number {number1}" + validate);
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine(MsgBadFormat);
+            }
+        }
+        public static bool Validate(int number1)
+        {
+
+            if (number1 >= 10 && number1 <= 50)
+            {
+                return true;
+
+            }
+            else
+            {
+                return false;
+            }
+        }
+    }
+}
+
+
+/*
+ * using System;
+
+namespace MyNamespace
+{
+    public class Program
+    {
+        public static void Main()
+        {
+            const string MsgMessage = "Put a number";
+            const string MsgGoodCase = " is inside the parameters";
+            Console.WriteLine(MsgMessage);
+            int number1 = Convert.ToInt32(Console.ReadLine());  
+
+            Console.WriteLine(number1);
+            if (number1 >= 10 && number1 <= 50)
+            {
+                Console.WriteLine("The number " + number1 + MsgGoodCase);
+                Console.ReadLine();
+            }
+        }
+    }
+}
+*/
